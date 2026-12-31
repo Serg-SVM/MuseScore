@@ -47,6 +47,11 @@ class TimeSigFrac : public Fraction {
       constexpr TimeSigFrac(int n = 0, int d = 1) : Fraction(n, d) {}
       TimeSigFrac(const Fraction& f) : TimeSigFrac(f.numerator(), f.denominator()) {}
       TimeSigFrac(const TimeSigFrac& f) : TimeSigFrac(f.numerator(), f.denominator()) {}
+      TimeSigFrac& operator=(const Fraction& f) {
+           setNumerator(f.numerator());
+           setDenominator(f.denominator());
+           return *this;
+      }
 
       // isCompound? Note: 3/8, 3/16, ... are NOT considered compound.
       bool isCompound() const { return numerator() > 3 /*&& denominator() >= 8*/ && numerator() % 3 == 0; }

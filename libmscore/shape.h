@@ -64,6 +64,7 @@ class Shape : public std::vector<ShapeElement> {
       void remove(const Shape&);
 
       void addHorizontalSpacing(HorizontalSpacingType type, qreal left, qreal right);
+      void addHorizontalSpacingLyrics(qreal left, qreal right, int no = 0);
 
       void translate(const QPointF&);
       void translateX(qreal);

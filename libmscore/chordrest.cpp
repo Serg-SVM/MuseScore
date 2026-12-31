@@ -1256,10 +1256,9 @@ Shape ChordRest::shape() const
       {
       Shape shape;
       {
-      qreal x1 = 1000000.0;
-      qreal x2 = -1000000.0;
-      bool adjustWidth = false;
       for (Lyrics* l : _lyrics) {
+            qreal x1 = 1000000.0;
+            qreal x2 = -1000000.0;
             if (!l || !l->addToSkyline())
                   continue;
             qreal lmargin = score()->styleS(Sid::lyricsMinDistance).val() * spatium() * 0.5;
@@ -1277,10 +1276,8 @@ Shape ChordRest::shape() const
             x2 = qMax(x2, l->bbox().x() + l->bbox().width() + rmargin + l->pos().x());
             if (l->ticks() == Fraction::fromTicks(Lyrics::TEMP_MELISMA_TICKS))
                   x2 += spatium();
-            adjustWidth = true;
+            shape.addHorizontalSpacingLyrics(x1, x2, l->no());
             }
-      if (adjustWidth)
-            shape.addHorizontalSpacing(Shape::SPACING_LYRICS, x1, x2);
       }
 
       {

@@ -31,6 +31,15 @@ void Shape::addHorizontalSpacing(HorizontalSpacingType type, qreal leftEdge, qre
       add(QRectF(leftEdge, y, rightEdge - leftEdge, 0));
       }
 
+void Shape::addHorizontalSpacingLyrics(qreal leftEdge, qreal rightEdge, int no)
+      {
+      constexpr qreal eps = 100 * std::numeric_limits<qreal>::epsilon();
+      const qreal y = eps * (-1 - qMax(no, 0));
+      if (leftEdge == rightEdge) // HACK zero-width shapes collide with everything currently.
+            rightEdge += eps;
+      add(QRectF(leftEdge, y, rightEdge - leftEdge, 0));
+      }
+
 //---------------------------------------------------------
 //   translate
 //---------------------------------------------------------
@@ -89,7 +98,8 @@ qreal Shape::minHorizontalDistance(const Shape& a) const
                   qreal ay1 = r1.top();
                   qreal ay2 = r1.bottom();
                   if (Ms::intersects(ay1, ay2, by1, by2)
-                     || ((r1.height() == 0.0) && (r2.height() == 0.0) && (ay1 == by1))
+                     || ((r1.height() == 0.0) && (r2.height() == 0.0)
+                           && (ay1 == by1 || (ay1 < 0.0 && by1 > 0.0) || (ay1 > 0.0 && by1 < 0.0)))
                      || ((r1.width() == 0.0) || (r2.width() == 0.0)))
                         dist = qMax(dist, r1.right() - r2.left());
                   }
