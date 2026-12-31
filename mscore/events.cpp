@@ -151,14 +151,13 @@ void ScoreView::wheelEvent(QWheelEvent* event)
       if (!pixelsScrolled.isNull()) {
             dx = pixelsScrolled.x();
             dy = pixelsScrolled.y();
-            nReal = static_cast<qreal>(dy) / PIXELSSTEPSFACTOR;
             }
       else if (!stepsScrolled.isNull()) {
             dx = static_cast<qreal>(stepsScrolled.x()) * qMax(2, width() / 10) / 120;
             dy = static_cast<qreal>(stepsScrolled.y()) * qMax(2, height() / 10) / 120;
-            nReal = static_cast<qreal>(stepsScrolled.y()) / 120;
             }
 
+      nReal = static_cast<qreal>(stepsScrolled.y()) / 120;
       n = static_cast<int>(nReal);
 
       //this functionality seems currently blocked by the context menu
