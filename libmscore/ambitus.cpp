@@ -584,18 +584,30 @@ void Ambitus::updateRange()
       int   tpcTop      = 0;  // Initialized to prevent warning
       int   tpcBottom   = 0;  // Initialized to prevent warning
       int   trk;
-      Measure* meas     = segment()->measure();
-      Segment* segm     = meas->findSegment(SegmentType::ChordRest, segment()->tick());
+      MeasureBase* meas = segment()->measure();
+      Segment* segm     = segment()->measure()->findSegment(SegmentType::ChordRest, segment()->tick());
       bool     stop     = meas->sectionBreak();
-      while (segm) {
+      while (meas) {
             // moved to another measure?
-            if (segm->measure() != meas) {
+            if (!segm || segm->measure() != meas) {
                   // if section break has been found, stop here
                   if (stop)
                         break;
+
                   // update meas and stop condition
-                  meas = segm->measure();
-                  stop = meas->sectionBreak();
+                  Measure *m = nullptr;
+                  do {
+                        meas = meas->next();
+                        stop = !meas || meas->sectionBreak();
+                        if (stop)
+                            break;
+                        m = dynamic_cast<Measure*>(meas);
+                        segm = m ? m->first(SegmentType::ChordRest) : 0;
+                        }
+                  while (!segm);
+
+                  if (stop)
+                        break;
                   }
             // scan all relevant tracks of this segment for chords
             for (trk = firstTrack; trk <= lastTrack; trk++) {
