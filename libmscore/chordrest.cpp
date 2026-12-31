@@ -1267,6 +1267,11 @@ Shape ChordRest::shape() const
             Lyrics::Syllabic syl = l->syllabic();
             if ((syl == Lyrics::Syllabic::BEGIN || syl == Lyrics::Syllabic::MIDDLE) && score()->styleB(Sid::lyricsDashForce))
                   rmargin = qMax(rmargin, styleP(Sid::lyricsDashMinLength));
+            qreal spaceHalfWidth = l->fontMetrics().horizontalAdvance(QLatin1Char(' ')) * MScore::pixelRatio * 0.5;
+            if (syl == Lyrics::Syllabic::BEGIN || syl == Lyrics::Syllabic::SINGLE)
+                  lmargin += spaceHalfWidth;
+            if (syl == Lyrics::Syllabic::END || syl == Lyrics::Syllabic::SINGLE)
+                  rmargin += spaceHalfWidth;
             // for horizontal spacing we only need the lyrics width:
             x1 = qMin(x1, l->bbox().x() - lmargin + l->pos().x());
             x2 = qMax(x2, l->bbox().x() + l->bbox().width() + rmargin + l->pos().x());
