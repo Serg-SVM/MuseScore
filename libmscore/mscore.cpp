@@ -402,6 +402,16 @@ if (QOperatingSystemVersion::current().majorVersion() >= 10) {
             }
       }
 #endif
+
+    const QDir sharedFontsDir(QString("%1fonts").arg(globalShare()));
+    if (sharedFontsDir.exists()) {
+        QFileInfoList fileList = sharedFontsDir.entryInfoList();
+        for (int i = 0; i < fileList.size(); ++i) {
+            QFileInfo fileInfo = fileList.at(i);
+            QFontDatabase::addApplicationFont(fileInfo.filePath());
+            }
+        }
+
       initScoreFonts();
       StaffType::initStaffTypes();
       initDrumset();
