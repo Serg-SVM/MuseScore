@@ -653,11 +653,21 @@ class ChordRest : public DurationElement {
          : DurationElement(c, own) {}
 
       Ms::ChordRest* chordRest() { return toChordRest(e); }
+      Ms::Chord* chord() { return toChord(e); }
+      const Ms::Chord* chord() const { return toChord(e); }
 
       QQmlListProperty<Element> lyrics() { return wrapContainerProperty<Element>(this, chordRest()->lyrics()); } // TODO: special type for Lyrics?
       Element* beam() { return wrap(chordRest()->beam()); }
+      static void addInternal(Ms::ChordRest *chord, Ms::Element* el);
       /// \endcond
-      };
+
+      /// Add to a chord's elements.
+      /// \since MuseScore 3.6
+      Q_INVOKABLE void add(Ms::PluginAPI::Element* wrapped);
+      /// Remove a chord's element.
+      /// \since MuseScore 3.6
+      Q_INVOKABLE void remove(Ms::PluginAPI::Element* wrapped);
+};
 
 //---------------------------------------------------------
 //   Chord
@@ -689,9 +699,6 @@ class Chord : public ChordRest {
       Chord(Ms::Chord* c = nullptr, Ownership own = Ownership::PLUGIN)
          : ChordRest(c, own) {}
 
-      Ms::Chord* chord() { return toChord(e); }
-      const Ms::Chord* chord() const { return toChord(e); }
-
       QQmlListProperty<Chord> graceNotes()     { return wrapContainerProperty<Chord>(this, chord()->graceNotes()); }
       QQmlListProperty<Note> notes()           { return wrapContainerProperty<Note>(this, chord()->notes());       }
       Element* stem()                          { return wrap(chord()->stem());      }
@@ -701,15 +708,8 @@ class Chord : public ChordRest {
       Ms::PlayEventType playEventType()        { return chord()->playEventType(); }
       void setPlayEventType(Ms::PlayEventType v);
 
-      static void addInternal(Ms::Chord* chord, Ms::Element* el);
       /// \endcond
 
-      /// Add to a chord's elements.
-      /// \since MuseScore 3.3
-      Q_INVOKABLE void add(Ms::PluginAPI::Element* wrapped);
-      /// Remove a chord's element.
-      /// \since MuseScore 3.3
-      Q_INVOKABLE void remove(Ms::PluginAPI::Element* wrapped);
       };
 
 //---------------------------------------------------------

@@ -210,10 +210,10 @@ void Chord::setPlayEventType(Ms::PlayEventType v)
       }
 
 //---------------------------------------------------------
-//   Chord::add
+//   ChordRest::add
 //---------------------------------------------------------
 
-void Chord::add(Ms::PluginAPI::Element* wrapped)
+void ChordRest::add(Ms::PluginAPI::Element* wrapped)
       {
       Ms::Element* s = wrapped ? wrapped->element() : nullptr;
       if (s)
@@ -226,7 +226,7 @@ void Chord::add(Ms::PluginAPI::Element* wrapped)
             // Score now owns the object.
             wrapped->setOwnership(Ownership::SCORE);
 
-            addInternal(chord(), s);
+            addInternal(chordRest(), s);
             }
       }
 
@@ -234,7 +234,7 @@ void Chord::add(Ms::PluginAPI::Element* wrapped)
 //   Chord::addInternal
 //---------------------------------------------------------
 
-void Chord::addInternal(Ms::Chord* chord, Ms::Element* s)
+void ChordRest::addInternal(Ms::ChordRest *chord, Ms::Element* s)
       {
       // Provide parentage for element.
       s->setScore(chord->score());
@@ -261,17 +261,18 @@ int Page::pagenumber() const
 //   Chord::remove
 //---------------------------------------------------------
 
-void Chord::remove(Ms::PluginAPI::Element* wrapped)
+void ChordRest::remove(Ms::PluginAPI::Element* wrapped)
       {
       Ms::Element* s = wrapped->element();
+      Ms::Chord *c;
       if (!s)
-            qWarning("PluginAPI::Chord::remove: Unable to retrieve element. %s", qPrintable(wrapped->name()));
-      else if (s->parent() != chord())
-            qWarning("PluginAPI::Chord::remove: The element is not a child of this chord. Use removeElement() instead.");
-      else if (chord()->notes().size() <= 1 && s->type() == ElementType::NOTE)
+            qWarning("PluginAPI::ChordRest::remove: Unable to retrieve element. %s", qPrintable(wrapped->name()));
+      else if (s->parent() != chordRest())
+            qWarning("PluginAPI::ChordRest::remove: The element is not a child of this chord. Use removeElement() instead.");
+      else if ((c = chord()) && c->notes().size() <= 1 && s->type() == ElementType::NOTE)
             qWarning("PluginAPI::Chord::remove: Removal of final note is not allowed.");
       else
-            chord()->score()->deleteItem(s); // Create undo op and remove the element.
+            chordRest()->score()->deleteItem(s); // Create undo op and remove the element.
       }
 
 //---------------------------------------------------------
