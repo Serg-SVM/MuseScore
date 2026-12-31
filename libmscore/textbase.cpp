@@ -122,7 +122,8 @@ bool CharFormat::operator==(const CharFormat& cf) const
          && cf.preedit()    == preedit()
          && cf.valign()     == valign()
          && cf.fontSize()   == fontSize()
-         && cf.fontFamily() == fontFamily();
+         && cf.fontFamily() == fontFamily()
+         && cf.url()        == url();
       }
 
 //---------------------------------------------------------
@@ -750,12 +751,30 @@ void TextFragment::draw(QPainter* p, const TextBase* t) const
       {
       QFont f(font(t));
       f.setPointSizeF(f.pointSizeF() * MScore::pixelRatio);
+      if (!format.url().isEmpty()) {
+          p->save();
+          p->setFont(f);
+          if (MScore::pdfPrinting) {
+              QTextDocument doc;
+              doc.setHtml("<a href=\"" + format.url().toString() + "\" style=\"color:black;text-decoration:none;\">" + text + "</a>");
+              QFontMetrics fm = p->fontMetrics();
+              doc.documentLayout()->setPaintDevice(p->paintEngine()->paintDevice());
+              doc.setDefaultFont(f);
+              p->translate(pos.x() - 4, pos.y() - fm.ascent() - 4);
+              doc.drawContents(p);
+          } else {
+              p->setPen(QColor(128, 0, 128));
+              p->drawText(pos, text);
+          }
+          p->restore();
+      } else {
 #ifndef Q_OS_MACOS
-      TextBase::drawTextWorkaround(p, f, pos, text);
+          TextBase::drawTextWorkaround(p, f, pos, text);
 #else
-      p->setFont(f);
-      p->drawText(pos, text);
+          p->setFont(f);
+          p->drawText(pos, text);
 #endif
+          }
       }
 
 //---------------------------------------------------------
@@ -1740,6 +1759,17 @@ void TextBase::createLayout()
                                     qDebug("cannot parse html property <%s> in text <%s>",
                                        qPrintable(token), qPrintable(_text));
                               }
+                        else if (token.startsWith("a ")) {
+                              token = token.mid(2);
+                              if (token.startsWith("href=\"") && token.endsWith("\"")) {
+                                  cursor.format()->setUrl(QUrl(token.mid(6, token.length() - 7)));
+                              } else {
+                                  qDebug("cannot parse html property <%s> in text <%s>",
+                                     qPrintable(token), qPrintable(_text));
+                              }
+                        } else if (token == "/a") {
+                            cursor.format()->setUrl(QUrl());
+                        }
                         if (unstyleFontStyle)
                               setPropertyFlags(Pid::FONT_STYLE, PropertyFlags::UNSTYLED);
                         }

@@ -68,6 +68,7 @@ class CharFormat {
       qreal _fontSize           { 12.0  };
       qreal _textLineSpacing    { 1.0 };
       QString _fontFamily;
+      QUrl _url;
 
    public:
       CharFormat() {}
@@ -91,6 +92,9 @@ class CharFormat {
       void setFontSize(qreal val)            { Q_ASSERT(val > 0.0); _fontSize = val; }
       void setTextLineSpacing(qreal val)     { _textLineSpacing = val; }
       void setFontFamily(const QString& val) { _fontFamily  = val;  }
+
+      QUrl url() const                       { return _url; }
+      void setUrl(const QUrl &url)           { _url = url;  }
 
       void setFormat(FormatId, QVariant);
       };
