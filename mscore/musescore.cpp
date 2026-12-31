@@ -6045,7 +6045,7 @@ void MuseScore::cmd(QAction* a)
 //    Updates the UI after a possible score change.
 //---------------------------------------------------------
 
-void MuseScore::endCmd(bool undoRedo)
+void MuseScore::endCmd(bool undoRedo, bool noFocusControl)
       {
 #ifdef SCRIPT_INTERFACE
       getPluginEngine()->beginEndCmd(this, undoRedo);
@@ -6129,7 +6129,8 @@ void MuseScore::endCmd(bool undoRedo)
             if (e == 0 && cs->noteEntryMode())
                   e = cs->inputState().cr();
             updateViewModeCombo();
-            ScoreAccessibility::instance()->updateAccessibilityInfo();
+            if (!noFocusControl)
+                ScoreAccessibility::instance()->updateAccessibilityInfo();
             }
       else {
             selectionChanged(SelState::NONE);

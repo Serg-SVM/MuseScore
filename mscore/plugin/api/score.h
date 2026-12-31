@@ -225,7 +225,7 @@ class Score : public Ms::PluginAPI::ScoreElement {
        * \param rollback If true, reverts all the changes
        * made since the last startCmd() invocation.
        */
-      Q_INVOKABLE void endCmd(bool rollback = false) { score()->endCmd(rollback); }
+      Q_INVOKABLE void endCmd(bool rollback = false) { score()->endCmd(rollback, true); }
 
       /**
        * Create PlayEvents for all notes based on ornamentation.

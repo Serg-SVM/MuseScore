@@ -730,8 +730,8 @@ class MuseScore : public QMainWindow, public MuseScoreCore {
 
       Q_INVOKABLE void openExternalLink(const QString&);
 
-      void endCmd(bool undoRedo);
-      void endCmd() override { endCmd(false); };
+      void endCmd(bool undoRedo, bool noFocusControl = false);
+      void endCmd(int state = 0) override { endCmd(false, state); };
       void printFile();
       virtual bool saveAs(Score*, bool saveCopy, const QString& path, const QString& ext, SaveReplacePolicy* replacePolicy = nullptr);
       QString saveFilename(QString fn);
