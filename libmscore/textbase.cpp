@@ -756,11 +756,16 @@ void TextFragment::draw(QPainter* p, const TextBase* t) const
           p->setFont(f);
           if (MScore::pdfPrinting) {
               QTextDocument doc;
+#if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
+              int offset = 14;
+#else
+              int offset = 4;
+#endif
               doc.setHtml("<a href=\"" + format.url().toString() + "\" style=\"color:black;text-decoration:none;\">" + text + "</a>");
               QFontMetrics fm = p->fontMetrics();
               doc.documentLayout()->setPaintDevice(p->paintEngine()->paintDevice());
               doc.setDefaultFont(f);
-              p->translate(pos.x() - 4, pos.y() - fm.ascent() - 4);
+              p->translate(pos.x() - offset, pos.y() - fm.ascent() - offset);
               doc.drawContents(p);
           } else {
               p->setPen(QColor(128, 0, 128));
