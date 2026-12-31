@@ -173,7 +173,10 @@ void LyricsLine::layout()
 
 SpannerSegment* LyricsLine::layoutSystem(System* system)
       {
-      Fraction stick = system->firstMeasure()->tick();
+      Measure* firstMeasure = system->firstMeasure();
+      if (!firstMeasure)
+            return nullptr;
+      Fraction stick = firstMeasure->tick();
       Fraction etick = system->lastMeasure()->endTick();
 
       LyricsLineSegment* lineSegm = toLyricsLineSegment(getNextLayoutSystemSegment(system, [this]() { return createLineSegment(); }));
