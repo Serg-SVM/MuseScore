@@ -1362,8 +1362,55 @@ void ScoreView::paint(const QRect& r, QPainter& p)
 
                   drawElements(p, ell, editElement);
 
+                  if (MScore::showSizeHints && !score()->printing()) {
+                        qreal sp = score()->spatium();
+                        QPen pen;
+                        pen.setColor(QColor(0, 0, 255, 127));
+                        pen.setWidthF(sp * 0.2);
+                        pen.setStyle(Qt::SolidLine);
+                        p.setPen(pen);
+                        qreal hh = page->nextSystemOverHeight(), y1 = page->minHeight();
+                        qreal xx = page->lm(), yy = page->height() - page->bm();
+                        p.drawLine(QPointF(xx - 3*sp, y1), QPointF(xx - 2*sp, y1));
+                        p.drawLine(QPointF(xx - 2.5*sp, y1), QPointF(xx - 2.5*sp, yy + hh));
+                        p.drawLine(QPointF(xx - 3*sp, yy + hh), QPointF(xx - 2*sp, yy + hh));
+                        p.drawLine(QPointF(xx - 1.5*sp, yy), QPointF(xx - 0.5*sp, yy));
+                        p.drawLine(QPointF(xx - 4.5*sp, yy), QPointF(xx - 3.5*sp, yy));
+
+                        for (const System* system : page->systems()) {
+                              QPointF pt(system->ipos());
+                              p.translate(pt);
+                              qreal w = system->minWidth();
+                              qreal w2 = system->overWidth();
+                              p.drawLine(QPointF(w, -0.5 * sp), QPointF(w, -1.5 * sp));
+                              p.drawLine(QPointF(w2, -0.5 * sp), QPointF(w2, -1.5 * sp));
+                              p.drawLine(QPointF(w, -sp), QPointF(w2, -sp));
+
+                              for (int staffIdx = system->firstVisibleStaff(); staffIdx < system->staves()->size(); staffIdx = system->nextVisibleStaff(staffIdx)) {
+                                    Ms::SysStaff *staff = system->staff(staffIdx);
+                                    for(int i = 0; i < staff->lyricsShift.size(); ++i) {
+                                        QPair<qreal, qreal> &r = staff->lyricsShift[i];
+                                        qreal x = r.second, y = staff->bbox().bottom() + staff->yOffset();
+                                        qreal y2 = y + r.first, w = (i > 0 ? 0.5 : 1.5);
+                                        p.drawLine(QPointF(x - w*sp, y), QPointF(x + w*sp, y));
+                                        p.drawLine(QPointF(x - 0.2*sp, y), QPointF(x - 0.2*sp, y2));
+                                        p.drawLine(QPointF(x + 0.2*sp, y), QPointF(x + 0.2*sp, y2));
+                                        p.drawLine(QPointF(x - w*sp, y2), QPointF(x + w*sp, y2));
+                                        }
+                                    }
+
+                              p.translate(-pt);
+                              }
+                        }
+
 #ifndef NDEBUG
                   if (!score()->printing()) {
+                        qreal sp = score()->spatium();
+                        QPen pen;
+                        pen.setColor(QColor(0, 0, 255, 127));
+                        pen.setWidthF(sp * 0.2);
+                        pen.setStyle(Qt::SolidLine);
+                        p.setPen(pen);
                         if (MScore::showSystemBoundingRect) {
                               for (const System* system : page->systems()) {
                                     QPointF pt(system->ipos());

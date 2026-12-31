@@ -3229,13 +3229,9 @@ static qreal findLyricsMaxY(Segment& s, int staffIdx)
                               }
                         }
                   SysStaff* ss = s.measure()->system()->staff(staffIdx);
-//                  for (Lyrics* l : cr->lyrics()) {
-//                        if (l->autoplace() && l->placeBelow()) {
-                              qreal y = ss->skyline().south().minDistance(sk);
-                              if (y > -lyricsMinTopDistance)
-                                    yMax = qMax(yMax, y + lyricsMinTopDistance);
-//                              }
-//                        }
+                  qreal y = ss->skyline().south().minDistance(sk);
+                  if (y > -lyricsMinTopDistance)
+                        yMax = qMax(yMax, y + lyricsMinTopDistance);
                   }
             }
       return yMax;
@@ -3265,31 +3261,37 @@ static qreal findLyricsMinY(Segment& s, int staffIdx)
                               }
                         }
                   SysStaff* ss = s.measure()->system()->staff(staffIdx);
-//                  for (Lyrics* l : cr->lyrics()) {
-//                        if (l->autoplace() && l->placeAbove()) {
-                              qreal y = sk.minDistance(ss->skyline().north());
-                              if (y > -lyricsMinTopDistance)
-                                    yMin = qMin(yMin, -y - lyricsMinTopDistance);
-//                              }
-//                        }
+                  qreal y = sk.minDistance(ss->skyline().north());
+                  if (y > -lyricsMinTopDistance)
+                        yMin = qMin(yMin, -y - lyricsMinTopDistance);
                   }
             }
       return yMin;
       }
 
-static qreal findLyricsMaxY(Measure* m, int staffIdx)
+static qreal findLyricsMaxY(Measure* m, int staffIdx, qreal *pos = nullptr)
       {
       qreal yMax = 0.0;
-      for (Segment& s : m->segments())
-            yMax = qMax(yMax, findLyricsMaxY(s, staffIdx));
+      for (Segment& s : m->segments()) {
+	    qreal y = findLyricsMaxY(s, staffIdx);
+            if (y > yMax) {
+                yMax = y;
+                if (pos)
+                    *pos = s.x();
+	          }
+	    }
       return yMax;
       }
 
 static qreal findLyricsMinY(Measure* m, int staffIdx)
       {
       qreal yMin = 0.0;
-      for (Segment& s : m->segments())
-            yMin = qMin(yMin, findLyricsMinY(s, staffIdx));
+      for (Segment& s : m->segments()) {
+	    qreal y = findLyricsMinY(s, staffIdx);
+	    if (y < yMin) {
+		  yMin = y;
+		  }
+	    }
       return yMin;
       }
 
@@ -3464,10 +3466,21 @@ void Score::layoutLyrics(System* system)
                   for (int staffIdx : visibleStaves) {
                         qreal yMax = 0.0;
                         qreal yMin = 0.0;
+                        SysStaff *ss = system->staff(staffIdx);
+                        ss->lyricsShift.clear();
                         for (MeasureBase* mb : system->measures()) {
                               if (!mb->isMeasure())
                                     continue;
-                              yMax = qMax<qreal>(yMax, findLyricsMaxY(toMeasure(mb), staffIdx));
+                              qreal mp, my = findLyricsMaxY(toMeasure(mb), staffIdx, &mp);
+                              if (my > 0.0) {
+                                    if (my > yMax) {
+                                        yMax = my;
+                                        ss->lyricsShift.prepend({ my, mb->x() + mp });
+                                        }
+                                    else {
+                                        ss->lyricsShift.append({ my, mb->x() + mp });
+                                        }
+                                    }
                               yMin = qMin(yMin, findLyricsMinY(toMeasure(mb), staffIdx));
                               }
                         for (MeasureBase* mb : system->measures()) {
@@ -3831,6 +3844,7 @@ System* Score::collectSystem(LayoutContext& lc)
             // collect at least one measure and the break
 
             bool doBreak = (system->measures().size() > 1) && ((minWidth + ww) > systemWidth);
+            system->setOverWidth(minWidth + ww);
             if (doBreak) {
                   if (lc.prevMeasure->noBreak() && system->measures().size() > 2) {
                         // remove last two measures
@@ -3998,6 +4012,8 @@ System* Score::collectSystem(LayoutContext& lc)
                   minWidth += lm->width() - w;
                   }
             }
+
+      system->setMinWidth(minWidth);
 
       //
       // stretch incomplete row
@@ -4773,6 +4789,9 @@ void LayoutContext::collectPage()
 
             bool breakPage = !curSystem || (breakPages && prevSystem->pageBreak());
 
+            page->setMinHeight(y);
+            page->setNextSystemOverHeight(0);
+
             if (!breakPage) {
                   qreal dist = prevSystem->minDistance(curSystem) + curSystem->height();
                   Box* vbox = curSystem->vbox();
@@ -4783,6 +4802,7 @@ void LayoutContext::collectPage()
                         qreal margin = qMax(curSystem->minBottom(), curSystem->spacerDistance(false));
                         dist += qMax(margin, slb);
                         }
+                  page->setNextSystemOverHeight(y + dist - ey);
                   breakPage = (y + dist) >= ey && breakPages;
                   }
             if (breakPage) {

@@ -66,6 +66,7 @@ bool MScore::testMode = false;
 bool MScore::showSegmentShapes   = false;
 bool MScore::showSkylines        = false;
 bool MScore::showMeasureShapes   = false;
+bool MScore::showSizeHints  = false;
 bool MScore::noHorizontalStretch = false;
 bool MScore::noVerticalStretch   = false;
 bool MScore::showBoundingRect    = false;

@@ -361,6 +361,7 @@ class MScore {
       static bool showBoundingRect;
       static bool showSystemBoundingRect;
       static bool showCorruptedMeasures;
+      static bool showSizeHints;
       static bool useFallbackFont;
 // #endif
       static bool debugMode;

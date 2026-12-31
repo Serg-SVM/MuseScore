@@ -53,9 +53,11 @@ class SysStaff {
       qreal _continuousDist { -1.0 }; // distance for continuous mode
       bool _show  { true };         // derived from Staff or false if empty
                                     // staff is hidden
+
    public:
       //int idx     { 0    };
       QList<InstrumentName*> instrumentNames;
+      QList<QPair<qreal, qreal> > lyricsShift;
 
       const QRectF& bbox() const    { return _bbox; }
       QRectF& bbox()                { return _bbox; }
@@ -100,6 +102,8 @@ class System final : public Element {
       mutable Spacer* activeSpacer   { nullptr };
       qreal _distance                { 0.0     };     // temp. variable used during layout
       qreal _systemHeight            { 0.0     };
+      qreal _minWidth                { 0.0     };     // for debug
+      qreal _overWidth               { 0.0     };     // for debug
 
       int firstVisibleSysStaff() const;
       int lastVisibleSysStaff() const;
@@ -198,6 +202,10 @@ public:
       int nextVisibleStaff(int) const;
       qreal distance() const { return _distance; }
       void setDistance(qreal d) { _distance = d; }
+      qreal minWidth() const { return _minWidth; }
+      void setMinWidth(qreal d) { _minWidth = d; }
+      qreal overWidth() const { return _overWidth; }
+      void setOverWidth(qreal d) { _overWidth = d; }
 
       int firstSysStaffOfPart(const Part* part) const;
       int firstVisibleSysStaffOfPart(const Part* part) const;

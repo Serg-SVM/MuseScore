@@ -4021,6 +4021,16 @@ Shortcut Shortcut::_sc[] = {
          0,
          Icons::Invalid_ICON
          },
+      {
+         MsWidget::MAIN_WINDOW,
+         STATE_ALL,
+         "show-size-hints",
+         "Show Size Hints",
+         "Show size hints for page and systems",
+         0,
+         Icons::Invalid_ICON,
+         Qt::ApplicationShortcut
+         },
 
 #ifdef MSCORE_UNSTABLE
       {

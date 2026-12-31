@@ -1819,6 +1819,10 @@ MuseScore::MuseScore()
       a = getAction("show-system-bounding-rect");
       a->setCheckable(true);
       menuDebug->addAction(a);
+      a = getAction("show-size-hints");
+      a->setCheckable(true);
+      a->setChecked(MScore::showSizeHints);
+      menuDebug->addAction(a);
       a = getAction("show-corrupted-measures");
       a->setCheckable(true);
       a->setChecked(true);
@@ -6528,6 +6532,13 @@ void MuseScore::cmd(QAction* a, const QString& cmd)
             reportBug("panel");
       else if (cmd == "leave-feedback")
             leaveFeedback("panel");
+      else if (cmd == "show-size-hints") {
+            MScore::showSizeHints = a->isChecked();
+            if (cs) {
+                  cs->setLayoutAll();
+                  cs->update();
+                  }
+            }
 #ifndef NDEBUG
       else if (cmd == "no-horizontal-stretch") {
             MScore::noHorizontalStretch = a->isChecked();

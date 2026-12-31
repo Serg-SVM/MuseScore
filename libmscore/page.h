@@ -40,6 +40,9 @@ class Page final : public Element {
 #endif
       bool bspTreeValid;
 
+      qreal _minHeight { 0 };
+      qreal _nextSystemOverHeight { 0 };
+
       QString replaceTextMacros(const QString&) const;
       void drawHeaderFooter(QPainter*, int area, const QString&) const;
 
@@ -76,6 +79,13 @@ class Page final : public Element {
       QList<Element*> elements();               ///< list of visible elements
       QRectF tbbox();                           // tight bounding box, excluding white space
       Fraction endTick() const;
+
+
+      qreal minHeight() const { return _minHeight; }
+      void setMinHeight(qreal d) { _minHeight = d; }
+      qreal nextSystemOverHeight() const { return _nextSystemOverHeight; }
+      void setNextSystemOverHeight(qreal d) { _nextSystemOverHeight = d; }
+
       };
 
 
