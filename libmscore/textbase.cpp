@@ -1529,6 +1529,9 @@ TextBase::TextBase(Score* s, Tid tid, ElementFlags f)
       _frameWidth             = Spatium(0.1);
       _paddingWidth           = Spatium(0.2);
       _frameRound             = 0;
+      markerColor             = Qt::transparent;
+      markerBackground        = Qt::transparent;
+      markerWidth             = 0;
       }
 
 TextBase::TextBase(Score* s, ElementFlags f)
@@ -1559,6 +1562,10 @@ TextBase::TextBase(const TextBase& st)
       _frameWidth                  = st._frameWidth;
       _paddingWidth                = st._paddingWidth;
       _frameRound                  = st._frameRound;
+
+      markerColor                  = st.markerColor;
+      markerBackground             = st.markerBackground;
+      markerWidth                  = st.markerWidth;
 
       size_t n = _elementStyle->size() + TEXT_STYLE_SIZE;
       delete[] _propertyFlagsList;
@@ -2377,6 +2384,9 @@ void TextBase::setXmlText(const QString& s)
       _text = s;
       layoutInvalid = true;
       textInvalid   = false;
+      markerBackground = Qt::transparent;
+      markerColor = Qt::transparent;
+      markerWidth = 0;
       }
 
 //---------------------------------------------------------
@@ -2793,6 +2803,12 @@ QVariant TextBase::getProperty(Pid propertyId) const
                   return QVariant::fromValue(align());
             case Pid::TEXT:
                   return xmlText();
+            case Pid::MARKER_COLOR:
+                  return markerColor;
+            case Pid::MARKER_WIDTH:
+                  return markerWidth;
+            case Pid::MARKER_BACKGROUND:
+                  return markerBackground;
             default:
                   return Element::getProperty(propertyId);
             }
@@ -2846,6 +2862,15 @@ bool TextBase::setProperty(Pid pid, const QVariant& v)
                   break;
             case Pid::ALIGN:
                   setAlign(v.value<Align>());
+                  break;
+            case Pid::MARKER_COLOR:
+                  markerColor = v.value<QColor>();
+                  break;
+            case Pid::MARKER_BACKGROUND:
+                  markerBackground = v.value<QColor>();
+                  break;
+            case Pid::MARKER_WIDTH:
+                  markerWidth = v.toReal();
                   break;
             default:
                   rv = Element::setProperty(pid, v);
@@ -3089,6 +3114,21 @@ TextCursor* TextBase::cursor(const EditData& ed)
 
 void TextBase::draw(QPainter* p) const
       {
+      if (!MScore::pdfPrinting) {
+            if (markerBackground.alpha()) {
+                  QRectF bb(bbox());
+                  p->setPen(Qt::NoPen);
+                  p->setBrush(QBrush(markerBackground));
+                  p->drawRect(bb.left(), bb.top(), bb.width(), -bb.top());
+                  }
+            if (markerColor.alpha() && markerWidth > 0) {
+                  QRectF bb(bbox());
+                  p->setPen(QPen(markerColor, markerWidth, Qt::SolidLine, Qt::FlatCap, Qt::MiterJoin));
+                  qreal bottom(markerWidth / 2);
+                  p->drawLine(QPointF(bb.left(), bottom), QPointF(bb.right(), bottom));
+                  }
+            }
+
       if (hasFrame()) {
             qreal baseSpatium = MScore::baseStyle().value(Sid::spatium).toDouble();
             if (frameWidth().val() != 0.0) {

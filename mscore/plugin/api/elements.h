@@ -387,6 +387,10 @@ class Element : public Ms::PluginAPI::ScoreElement {
        */
       API_PROPERTY( harmonyType,             HARMONY_TYPE              )
 
+      API_PROPERTY( markerColor,             MARKER_COLOR              )
+      API_PROPERTY( markerWidth,             MARKER_WIDTH              )
+      API_PROPERTY( markerBackground,        MARKER_BACKGROUND         )
+
       qreal offsetX() const { return element()->offset().x() / element()->spatium(); }
       qreal offsetY() const { return element()->offset().y() / element()->spatium(); }
       void setOffsetX(qreal offX);

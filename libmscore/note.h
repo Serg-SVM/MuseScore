@@ -293,6 +293,8 @@ class Note final : public Element {
 
       QString _fretString;
 
+      QColor markerBackground;
+
       void startDrag(EditData&) override;
       QRectF drag(EditData&ed) override;
       void endDrag(EditData&) override;

@@ -364,6 +364,10 @@ enum class Pid {
 
       PREFER_SHARP_FLAT,
 
+      MARKER_COLOR,
+      MARKER_WIDTH,
+      MARKER_BACKGROUND,
+
       END
       };
 

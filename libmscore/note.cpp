@@ -596,6 +596,7 @@ Note::Note(Score* s)
       _playEvents.append(NoteEvent());    // add default play event
       _cachedNoteheadSym = SymId::noSym;
       _cachedSymNull = SymId::noSym;
+      markerBackground = Qt::transparent;
       }
 
 Note::~Note()
@@ -639,6 +640,7 @@ Note::Note(const Note& n, bool link)
       _accidental        = 0;
       _cachedNoteheadSym = n._cachedNoteheadSym;
       _cachedSymNull     = n._cachedSymNull;
+      markerBackground   = n.markerBackground;
 
       if (n._accidental)
             add(new Accidental(*(n._accidental)));
@@ -690,6 +692,7 @@ void Note::setPitch(int val)
       if (_pitch != val) {
             _pitch = val;
             score()->setPlaylistDirty();
+            markerBackground = Qt::transparent;
             }
       }
 
@@ -1211,6 +1214,17 @@ void Note::draw(QPainter* painter) const
       {
       if (_hidden)
             return;
+
+      if (!MScore::pdfPrinting) {
+            if (markerBackground.alpha()) {
+                  QRectF bb(bbox());
+                  bb.adjust(-8, -8, 8, 8);
+                  painter->setPen(Qt::NoPen);
+                  painter->setBrush(QBrush(markerBackground));
+                  painter->drawRect(bb);
+                  }
+            }
+
 
       QColor c(curColor());
       painter->setPen(c);
@@ -2814,6 +2828,8 @@ QVariant Note::getProperty(Pid propertyId) const
                   return fixed();
             case Pid::FIXED_LINE:
                   return fixedLine();
+            case Pid::MARKER_BACKGROUND:
+                  return markerBackground;
             default:
                   break;
             }
@@ -2896,6 +2912,9 @@ bool Note::setProperty(Pid propertyId, const QVariant& v)
                   break;
             case Pid::FIXED_LINE:
                   setFixedLine(v.toInt());
+                  break;
+            case Pid::MARKER_BACKGROUND:
+                  markerBackground = v.value<QColor>();
                   break;
             default:
                   if (!Element::setProperty(propertyId, v))

@@ -356,6 +356,10 @@ static constexpr PropertyMetaData propertyList[] = {
 
       { Pid::PREFER_SHARP_FLAT,       true,  "preferSharpFlat",       P_TYPE::INT,                 DUMMY_QT_TRANSLATE_NOOP("propertyName", "prefer sharps or flats") },
 
+      { Pid::MARKER_COLOR,            false, 0,                       P_TYPE::COLOR,               DUMMY_QT_TRANSLATE_NOOP("propertyName", "marker color") },
+      { Pid::MARKER_WIDTH,            false, 0,                       P_TYPE::INT,                 DUMMY_QT_TRANSLATE_NOOP("propertyName", "marker width") },
+      { Pid::MARKER_BACKGROUND,       false, 0,                       P_TYPE::COLOR,               DUMMY_QT_TRANSLATE_NOOP("propertyName", "marker background color") },
+
       { Pid::END, false, "++end++", P_TYPE::INT, DUMMY_QT_TRANSLATE_NOOP("propertyName", "<invalid property>") }
       };
 

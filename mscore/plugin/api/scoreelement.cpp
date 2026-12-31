@@ -124,7 +124,9 @@ void ScoreElement::set(Ms::Pid pid, QVariant val)
       const PropertyFlags f = e->propertyFlags(pid);
       const PropertyFlags newFlags = (f == PropertyFlags::NOSTYLE) ? f : PropertyFlags::UNSTYLED;
 
-      if (_ownership == Ownership::SCORE) {
+      if (_ownership == Ownership::SCORE &&
+              pid != Ms::Pid::MARKER_COLOR && pid != Ms::Pid::MARKER_WIDTH &&
+              pid != Ms::Pid::MARKER_BACKGROUND) {
             e->undoChangeProperty(pid, val, newFlags);
             }
       else { // not added to a score so no need (and dangerous) to deal with undo stack

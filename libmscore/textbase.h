@@ -260,6 +260,9 @@ class TextBase : public Element {
       int  hexState                 { -1    };
       bool _primed                  { 0 };
 
+      QColor markerColor, markerBackground;
+      int markerWidth;
+
       void drawSelection(QPainter*, const QRectF&) const;
       void insert(TextCursor*, uint code);
       void genText() const;
