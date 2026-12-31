@@ -596,11 +596,13 @@ void Part::updateHarmonyChannels(bool isDoOnInstrumentChanged, bool checkRemoval
                   int hChIdx = instr->channelIdx(Channel::HARMONY_NAME);
                   if (hChIdx != -1) {
                         Channel* hChan = instr->channel(hChIdx);
-                        instr->removeChannel(hChan);
-                        delete hChan;
-                        if (isDoOnInstrumentChanged)
-                              onInstrumentChanged();
-                        return;
+                        if (hChan->program() == 0) {
+                              instr->removeChannel(hChan);
+                              delete hChan;
+                              if (isDoOnInstrumentChanged)
+                                    onInstrumentChanged();
+                              return;
+                              }
                         }
                   }
             }
