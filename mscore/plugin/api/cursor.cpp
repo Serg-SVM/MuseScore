@@ -496,6 +496,31 @@ void Cursor::addTuplet(FractionWrapper* ratio, FractionWrapper* duration)
       inputState().setDuration(baseLen);
       }
 
+
+bool Cursor::removeMeasure()
+    {
+    if (!segment())
+	return false;
+    int t = tick();
+    _score->deleteMeasures(segment()->measure(), segment()->measure());
+    rewindToTick(t);
+    return true;
+    }
+
+bool Cursor::splitMeasure()
+    {
+    if (!segment())
+	return false;
+    if (segment()->rtick().isZero())
+        return false;
+    int t = tick();
+    _score->splitMeasure(segment());
+    _score->fixTicks();
+    rewindToTick(t);
+    return segment() != 0;
+
+    }
+
 //---------------------------------------------------------
 //   setDuration
 ///   Set duration of the notes added by the cursor.

@@ -186,6 +186,8 @@ class Cursor : public QObject {
       Q_INVOKABLE void addRest();
       Q_INVOKABLE void addTuplet(Ms::PluginAPI::FractionWrapper* ratio, Ms::PluginAPI::FractionWrapper* duration);
 
+      Q_INVOKABLE bool removeMeasure();
+      Q_INVOKABLE bool splitMeasure();
       //@ set duration
       //@   z: numerator
       //@   n: denominator
