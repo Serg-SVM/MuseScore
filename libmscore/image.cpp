@@ -133,7 +133,7 @@ void Image::draw(QPainter* painter) const
                   if (score() && score()->printing() && !MScore::svgPrinting) {
                         // use original image size for printing, but not for svg for reasonable file size.
                         painter->scale(s.width() / rasterDoc->width(), s.height() / rasterDoc->height());
-                        painter->drawPixmap(QPointF(0, 0), QPixmap::fromImage(*rasterDoc));
+                        painter->drawImage(QPointF(0, 0), *rasterDoc);
                         }
                   else {
                         QTransform t = painter->transform();
@@ -442,9 +442,20 @@ void Image::layout()
             if (_storeItem) {
                   rasterDoc = new QImage;
                   rasterDoc->loadFromData(_storeItem->buffer());
-                  if (!rasterDoc->isNull())
-                        _dirty = true;
+                  if (!rasterDoc->isNull()) {
+                      if (rasterDoc->depth() == 1) {
+                          // Normalize color map for monochrome images
+                          const QRgb c0 = QColor(Qt::black).rgb();
+                          const QRgb c1 = QColor(Qt::white).rgb();
+                          if (rasterDoc->color(0) == c1 && rasterDoc->color(1) == c0) {
+                              rasterDoc->invertPixels();
+                              rasterDoc->setColor(0, c0);
+                              rasterDoc->setColor(1, c1);
+                          }
+                      }
+                      _dirty = true;
                   }
+               }
             }
       if (_size.isNull())
             _size = pixel2size(imageSize());
