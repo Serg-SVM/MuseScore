@@ -22,14 +22,14 @@ CPUS      := $(shell getconf _NPROCESSORS_ONLN 2>/dev/null || getconf NPROCESSOR
 PREFIX    = "/usr/local"
 VERSION   := $(shell cmake -P config.cmake | sed -n -e "s/^.*VERSION  *//p")
 
-MUSESCORE_BUILD_CONFIG="dev"
+MUSESCORE_BUILD_CONFIG="release"
 MUSESCORE_REVISION=""
 BUILD_NUMBER=""
 TELEMETRY_TRACK_ID=""
 
 # Override SUFFIX and LABEL when multiple versions are installed to avoid conflicts.
-SUFFIX=""# E.g.: SUFFIX="dev" --> "mscore" becomes "mscoredev"
-LABEL=""# E.g.: LABEL="Development Build" --> "MuseScore 2" becomes "MuseScore 2 Development Build"
+SUFFIX="-xp"# E.g.: SUFFIX="dev" --> "mscore" becomes "mscoredev"
+LABEL="XP"# E.g.: LABEL="Development Build" --> "MuseScore 2" becomes "MuseScore 2 Development Build"
 
 BUILD_LAME="ON" # Non-free, required for MP3 support. Override with "OFF" to disable.
 BUILD_PULSEAUDIO="ON" # Override with "OFF" to disable.
@@ -37,7 +37,7 @@ BUILD_JACK="ON"       # Override with "OFF" to disable.
 BUILD_ALSA="ON"       # Override with "OFF" to disable.
 BUILD_PORTAUDIO="ON"  # Override with "OFF" to disable.
 BUILD_PORTMIDI="ON"   # Override with "OFF" to disable.
-BUILD_WEBENGINE="ON"  # Override with "OFF" to disable.
+BUILD_WEBENGINE="OFF"  # Override with "OFF" to disable.
 USE_SYSTEM_FREETYPE="OFF" # Override with "ON" to enable. Requires freetype >= 2.5.2.
 COVERAGE="OFF"        # Override with "ON" to enable.
 DOWNLOAD_SOUNDFONT="ON"   # Override with "OFF" to disable latest soundfont download.
