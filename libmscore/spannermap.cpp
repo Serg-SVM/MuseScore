@@ -35,7 +35,7 @@ void SpannerMap::update() const
       std::vector< ::Interval<Spanner*> > intervals;
       for (auto i : *this)
             intervals.push_back(Interval<Spanner*>(i.second->tick().ticks(), i.second->tick2().ticks(), i.second));
-      tree = IntervalTree<Spanner*>(intervals);
+      tree = IntervalTree<Spanner*>(std::move(intervals));
       dirty = false;
       }
 
@@ -47,8 +47,7 @@ const std::vector<Interval<Spanner*>>& SpannerMap::findContained(int start, int 
       {
       if (dirty)
             update();
-      results.clear();
-      tree.findContained(start, stop, results);
+      results = tree.findContained(start, stop);
       return results;
       }
 
@@ -60,8 +59,7 @@ const std::vector<Interval<Spanner*>>& SpannerMap::findOverlapping(int start, in
       {
       if (dirty)
             update();
-      results.clear();
-      tree.findOverlapping(start, stop, results);
+      results = tree.findOverlapping(start, stop);
       return results;
       }
 
