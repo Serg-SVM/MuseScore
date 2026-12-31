@@ -66,7 +66,9 @@ SelectDialog::SelectDialog(const Element* _e, QWidget* parent)
             }
       sameSubtype->setEnabled(e->subtype() != -1);
       subtype->setEnabled(e->subtype() != -1);
-      inSelection->setEnabled(e->score()->selection().isRange());
+      bool isRange = e->score()->selection().isRange();
+      inSelection->setEnabled(isRange);
+      inSelection->setChecked(isRange);
       sameDuration->setEnabled(e->isRest());
 
       MuseScore::restoreGeometry(this);

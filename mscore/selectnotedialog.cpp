@@ -52,7 +52,9 @@ SelectNoteDialog::SelectNoteDialog(const Note* _n, QWidget* parent)
       durationType->setText(tr("%1 Note").arg(n->chord()->durationType().durationTypeUserName()));
       durationTicks->setText(n->chord()->durationUserName());
       name->setText(tpc2name(n->tpc(), NoteSpellingType::STANDARD, NoteCaseType::AUTO, false));
-      inSelection->setEnabled(n->score()->selection().isRange());
+      bool isRange = n->score()->selection().isRange();
+      inSelection->setEnabled(isRange);
+      inSelection->setChecked(isRange);
       MuseScore::restoreGeometry(this);
       }
 

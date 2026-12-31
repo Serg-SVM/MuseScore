@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>265</width>
-    <height>263</height>
+    <height>272</height>
    </rect>
   </property>
   <property name="accessibleName">
@@ -418,13 +418,6 @@
         </property>
        </widget>
       </item>
-      <item row="8" column="0">
-       <widget class="QCheckBox" name="enableAutoSize">
-        <property name="text">
-         <string>Enable Auto-Size</string>
-        </property>
-       </widget>
-      </item>
       <item row="8" column="2">
        <widget class="Ms::ResetButton" name="resetAutoSize" native="true">
         <property name="sizePolicy">
@@ -435,6 +428,13 @@
         </property>
         <property name="accessibleName">
          <string>Reset 'Auto-Size' value</string>
+        </property>
+       </widget>
+      </item>
+      <item row="8" column="0" colspan="2">
+       <widget class="QCheckBox" name="enableAutoSize">
+        <property name="text">
+         <string>Enable Auto-Size</string>
         </property>
        </widget>
       </item>
