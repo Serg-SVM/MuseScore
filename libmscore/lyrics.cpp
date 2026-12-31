@@ -696,5 +696,26 @@ void Lyrics::undoChangeProperty(Pid id, const QVariant& v, PropertyFlags ps)
       TextBase::undoChangeProperty(id, v, ps);
       }
 
-}
+//---------------------------------------------------------
+//   startDrag
+//---------------------------------------------------------
 
+void Lyrics::startDrag(EditData& ed)
+      {
+      }
+
+
+QRectF Lyrics::drag(EditData& ed)
+      {
+      return QRectF();
+      }
+
+//---------------------------------------------------------
+//   endDrag
+//---------------------------------------------------------
+
+void Lyrics::endDrag(EditData& ed)
+      {
+      }
+
+}

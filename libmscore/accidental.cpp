@@ -645,4 +645,26 @@ QString Accidental::accessibleInfo() const
       return QString("%1: %2").arg(Element::accessibleInfo(), Accidental::subtypeUserName());
       }
 
+//---------------------------------------------------------
+//   startDrag
+//---------------------------------------------------------
+
+void Accidental::startDrag(EditData& ed)
+      {
+      }
+
+
+QRectF Accidental::drag(EditData& ed)
+      {
+      return QRectF();
+      }
+
+//---------------------------------------------------------
+//   endDrag
+//---------------------------------------------------------
+
+void Accidental::endDrag(EditData& ed)
+      {
+      }
+
 }

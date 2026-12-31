@@ -2464,6 +2464,7 @@ int Note::customizeVelocity(int velo) const
 
 void Note::startDrag(EditData& ed)
       {
+/*
       NoteEditData* ned = new NoteEditData();
       ned->e      = this;
       ned->line   = _line;
@@ -2475,6 +2476,7 @@ void Note::startDrag(EditData& ed)
       ned->pushProperty(Pid::STRING);
 
       ed.addData(ned);
+*/
       }
 
 //---------------------------------------------------------
@@ -2483,6 +2485,7 @@ void Note::startDrag(EditData& ed)
 
 QRectF Note::drag(EditData& ed)
       {
+/*
       NoteEditData* noteEditData = static_cast<NoteEditData*>(ed.getData(this));
       IF_ASSERT_FAILED(noteEditData) {
             return QRectF();
@@ -2499,7 +2502,7 @@ QRectF Note::drag(EditData& ed)
             horizontalDrag(ed);
       else if (noteEditData->mode == NoteEditData::EditMode_ChangePitch)
             verticalDrag(ed);
-
+*/
       return QRectF();
       }
 
@@ -2509,6 +2512,7 @@ QRectF Note::drag(EditData& ed)
 
 void Note::endDrag(EditData& ed)
       {
+/*
       NoteEditData* ned = static_cast<NoteEditData*>(ed.getData(this));
       IF_ASSERT_FAILED(ned) {
             return;
@@ -2519,6 +2523,7 @@ void Note::endDrag(EditData& ed)
                   score()->undoPropertyChanged(nn, pd.id, pd.data);
                   }
           }
+*/
       }
 
 //---------------------------------------------------------

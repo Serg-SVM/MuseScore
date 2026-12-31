@@ -54,6 +54,10 @@ class Lyrics final : public TextBase {
       bool isMelisma() const;
       void undoChangeProperty(Pid id, const QVariant&, PropertyFlags ps) override;
 
+      void startDrag(EditData&) override;
+      QRectF drag(EditData&ed) override;
+      void endDrag(EditData&) override;
+
    protected:
       int _no;                ///< row index
       bool _even;

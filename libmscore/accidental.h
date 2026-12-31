@@ -75,6 +75,10 @@ class Accidental final : public Element {
       AccidentalBracket _bracket     { AccidentalBracket::NONE };
       AccidentalRole _role           { AccidentalRole::AUTO    };
 
+      void startDrag(EditData&) override;
+      QRectF drag(EditData&ed) override;
+      void endDrag(EditData&) override;
+
    public:
       Accidental(Score* s = 0);
 
