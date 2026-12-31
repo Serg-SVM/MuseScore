@@ -31,6 +31,7 @@
 #include "libmscore/musescoreCore.h"
 #include "libmscore/score.h"
 #include "libmscore/undo.h"
+#include "libmscore/textframe.h"
 #include "playevent.h"
 #include "libmscore/types.h"
 
@@ -777,8 +778,45 @@ class Segment : public Element {
 //   Measure
 //    Measure wrapper
 //---------------------------------------------------------
+class MeasureBase : public Element {
+    Q_OBJECT
+    Q_PROPERTY(Ms::PluginAPI::Element* next READ next)
+    Q_PROPERTY(Ms::PluginAPI::Element* prev READ prev)
 
-class Measure : public Element {
+    /// List of measure-related elements: layout breaks, jump/repeat markings etc.
+    /// \since MuseScore 3.3
+    Q_PROPERTY(QQmlListProperty<Ms::PluginAPI::Element> elements READ elements)
+
+public:
+      /// \cond MS_INTERNAL
+      MeasureBase(Ms::MeasureBase* m = nullptr, Ownership own = Ownership::SCORE)
+         : Element(m, own) {}
+
+      /// \cond MS_INTERNAL
+      Ms::MeasureBase* measureBase() { return toMeasureBase(e); }
+      const Ms::MeasureBase* measureBase() const { return toMeasureBase(e); }
+
+      Element* next() { return wrap(measureBase()->next()); }
+      Element* prev() { return wrap(measureBase()->prev()); }
+      QQmlListProperty<Element> elements() { return wrapContainerProperty<Element>(this, measureBase()->el()); }
+      /// \endcond
+
+};
+
+class TextBox : public MeasureBase {
+    Q_OBJECT
+    Q_PROPERTY(Ms::PluginAPI::Element* text READ text)
+
+public:
+    TextBox(Ms::TBox* m = nullptr, Ownership own = Ownership::SCORE)
+       : MeasureBase(m, own) {}
+
+    Ms::TBox * tbox() { return toTBox(e); }
+    const Ms::TBox * tbox() const { return toTBox(e); }
+    Element* text() { return wrap(tbox()->text()); }
+};
+
+class Measure : public MeasureBase {
       Q_OBJECT
       /// The first segment of this measure
       Q_PROPERTY(Ms::PluginAPI::Segment* firstSegment READ firstSegment)
@@ -808,14 +846,10 @@ class Measure : public Element {
       /// \since MuseScore 3.6
       Q_PROPERTY(Ms::PluginAPI::Measure* prevMeasureMM     READ prevMeasureMM)
 
-      /// List of measure-related elements: layout breaks, jump/repeat markings etc.
-      /// \since MuseScore 3.3
-      Q_PROPERTY(QQmlListProperty<Ms::PluginAPI::Element> elements READ elements)
-
-   public:
+public:
       /// \cond MS_INTERNAL
       Measure(Ms::Measure* m = nullptr, Ownership own = Ownership::SCORE)
-         : Element(m, own) {}
+         : MeasureBase(m, own) {}
 
       Ms::Measure* measure() { return toMeasure(e); }
       const Ms::Measure* measure() const { return toMeasure(e); }
@@ -829,9 +863,8 @@ class Measure : public Element {
       Measure* prevMeasureMM() { return wrap<Measure>(measure()->prevMeasureMM(), Ownership::SCORE); }
       Measure* nextMeasureMM() { return wrap<Measure>(measure()->nextMeasureMM(), Ownership::SCORE); }
 
-      QQmlListProperty<Element> elements() { return wrapContainerProperty<Element>(this, measure()->el()); }
       /// \endcond
-      };
+};
 
 //---------------------------------------------------------
 //   Page

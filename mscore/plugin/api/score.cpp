@@ -48,7 +48,7 @@ Cursor* Score::newCursor()
 
 void Score::addText(const QString& type, const QString& txt)
       {
-      MeasureBase* measure = score()->first();
+      Ms::MeasureBase* measure = score()->first();
       if (!measure || !measure->isVBox()) {
             score()->insertMeasure(ElementType::VBOX, measure);
             measure = score()->first();
@@ -186,6 +186,23 @@ Measure* Score::lastMeasure()
 Measure* Score::lastMeasureMM()
       {
       return wrap<Measure>(score()->lastMeasureMM(), Ownership::SCORE);
+      }
+
+
+//---------------------------------------------------------
+//   Score::firstElement
+//---------------------------------------------------------
+Element *Score::firstElement()
+      {
+      return wrap(score()->first());
+      }
+
+//---------------------------------------------------------
+//   Score::lastElement
+//---------------------------------------------------------
+Element *Score::lastElement()
+      {
+      return wrap(score()->last());
       }
 
 //---------------------------------------------------------

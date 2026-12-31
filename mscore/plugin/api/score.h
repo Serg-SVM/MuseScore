@@ -28,9 +28,11 @@ namespace PluginAPI {
 class Cursor;
 class Segment;
 class Measure;
+class MeasureBase;
 class Selection;
 class Score;
 class Staff;
+class Element;
 
 extern Selection* selectionWrap(Ms::Selection* select);
 
@@ -46,6 +48,10 @@ class Score : public Ms::PluginAPI::ScoreElement {
       Q_PROPERTY(int                            duration          READ duration)
       /** List of the excerpts (linked parts) (read only) */
       Q_PROPERTY(QQmlListProperty<Ms::PluginAPI::Excerpt>  excerpts   READ excerpts)
+
+      Q_PROPERTY(Ms::PluginAPI::Element*    firstElement      READ firstElement)
+      Q_PROPERTY(Ms::PluginAPI::Element*    lastElement       READ lastElement)
+
       /** First measure of the score (read only) */
       Q_PROPERTY(Ms::PluginAPI::Measure*        firstMeasure      READ firstMeasure)
       /**
@@ -54,6 +60,8 @@ class Score : public Ms::PluginAPI::ScoreElement {
        * \since MuseScore 3.2
        */
       Q_PROPERTY(Ms::PluginAPI::Measure*        firstMeasureMM    READ firstMeasureMM)
+
+
       /** Number of harmony items (chord symbols) in the score (read only).\n \since MuseScore 3.2 */
       Q_PROPERTY(int                            harmonyCount      READ harmonyCount)
       /** Whether score has harmonies (chord symbols) (read only).\n \since MuseScore 3.2 */
@@ -190,6 +198,8 @@ class Score : public Ms::PluginAPI::ScoreElement {
       Measure* firstMeasureMM();
       Measure* lastMeasure();
       Measure* lastMeasureMM();
+      Element *firstElement();
+      Element *lastElement();
 
       QString name() const { return score()->masterScore()->title(); }
       void setName(const QString& name) { score()->masterScore()->setName(name); }

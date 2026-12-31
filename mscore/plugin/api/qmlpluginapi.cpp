@@ -308,6 +308,8 @@ void PluginAPI::registerQmlTypes()
       qmlRegisterType<Note>();
       qmlRegisterType<Segment>();
       qmlRegisterType<Measure>();
+      qmlRegisterType<MeasureBase>();
+      qmlRegisterType<TextBox>();
       qmlRegisterType<Part>();
       qmlRegisterType<Instrument>();
       qmlRegisterType<Channel>();

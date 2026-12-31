@@ -19,6 +19,7 @@
 
 #include "config.h"
 #include "util.h"
+#include "elements.h"
 
 #include "score.h"
 
@@ -148,7 +149,7 @@ void ScoreView::setScore(Ms::Score* s)
       if (score) {
             score->doLayout();
 
-            Page* page = score->pages()[_currentPage];
+            Ms::Page* page = score->pages()[_currentPage];
             QRectF pr(page->abbox());
             qreal m1 = width()  / pr.width();
             qreal m2 = height() / pr.height();
@@ -175,15 +176,15 @@ void ScoreView::paint(QPainter* p)
             return;
       p->scale(mag, mag);
 
-      Page* page = score->pages()[_currentPage];
-      QList<const Element*> el;
+      Ms::Page* page = score->pages()[_currentPage];
+      QList<const Ms::Element*> el;
       for (System* s : page->systems()) {
-            for (MeasureBase* m : s->measures())
+            for (Ms::MeasureBase* m : s->measures())
                   m->scanElements(&el, collectElements, false);
             }
       page->scanElements(&el, collectElements, false);
 
-      foreach(const Element* e, el) {
+      foreach(const Ms::Element* e, el) {
             QPointF pos(e->pagePos());
             p->translate(pos);
             e->draw(p);

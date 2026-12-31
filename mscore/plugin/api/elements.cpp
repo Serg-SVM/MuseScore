@@ -309,6 +309,11 @@ Element* wrap(Ms::Element* e, Ownership own)
                   return wrap<Measure>(toMeasure(e), own);
             case ElementType::PAGE:
                   return wrap<Page>(toPage(e), own);
+            case ElementType::HBOX:
+            case ElementType::VBOX:
+                  return wrap<MeasureBase>(toMeasureBase(e), own);
+            case ElementType::TBOX:
+                  return wrap<TextBox>(toTBox(e), own);
             default:
                   if (e->isDurationElement()) {
                         if (e->isChordRest())
