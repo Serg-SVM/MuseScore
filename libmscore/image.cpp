@@ -194,20 +194,9 @@ void Image::write(XmlWriter& xml) const
                         imgFPath.remove(0, 1);
                   relativeFilePath = imgFPath;
                   }
-            // try 1 level up
             else {
-                  // reduce scorePath by one path level
-                  fi.setFile(scorePath);
-                  scorePath = fi.path();
-                  // if imgFPath is in (or below) the directory up the score directory
-                  if (imgFPath.startsWith(scorePath, Qt::CaseSensitive)) {
-                        // relative img path is the part exceeding new scorePath plus "../"
-                        imgFPath.remove(0, scorePath.size());
-                        if (!imgFPath.startsWith('/'))
-                              imgFPath.prepend('/');
-                        imgFPath.prepend("..");
-                        relativeFilePath = imgFPath;
-                        }
+                  QDir scoreDir(scorePath);
+                  relativeFilePath = scoreDir.relativeFilePath(imgFPath);
                   }
             }
       // if no match, use full _linkPath
